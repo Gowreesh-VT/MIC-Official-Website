@@ -1,0 +1,55 @@
+import { defineArrayMember, defineField, defineType } from "sanity";
+
+export const siteSettings = defineType({
+  name: "siteSettings",
+  title: "Site settings",
+  type: "document",
+  groups: [
+    { name: "general", title: "General", default: true },
+    { name: "contact", title: "Contact" },
+    { name: "seo", title: "Search & sharing" },
+  ],
+  fields: [
+    defineField({ name: "name", title: "Club name", type: "string", group: "general", validation: (r) => r.required() }),
+    defineField({
+      name: "signboardLines",
+      title: "Signboard text",
+      description: "The big sign on the home page: three short lines, at most 12 characters each.",
+      type: "array",
+      group: "general",
+      of: [defineArrayMember({ type: "string", validation: (r) => r.max(12) })],
+      validation: (r) => r.required().length(3),
+    }),
+    defineField({
+      name: "logo",
+      title: "Logo",
+      type: "image",
+      group: "general",
+      validation: (r) => r.required().assetRequired(),
+    }),
+    defineField({
+      name: "tenure",
+      title: "Current tenure",
+      description: "Meet the Team only shows members with this tenure, e.g. 2026-2027.",
+      type: "string",
+      group: "general",
+      validation: (r) => r.required().regex(/^\d{4}-\d{4}$/, { name: "tenure like 2026-2027" }),
+    }),
+    defineField({
+      name: "tickerText",
+      title: "Ground ticker text",
+      description: "Scrolls along the bottom of every page.",
+      type: "string",
+      group: "general",
+      validation: (r) => r.required().max(80),
+    }),
+    defineField({ name: "email", title: "Email", type: "string", group: "contact", validation: (r) => r.required().email() }),
+    defineField({ name: "instagram", title: "Instagram link", type: "url", group: "contact", validation: (r) => r.required().uri({ scheme: "https" }) }),
+    defineField({ name: "linkedin", title: "LinkedIn link", type: "url", group: "contact", validation: (r) => r.required().uri({ scheme: "https" }) }),
+    defineField({ name: "seoTitle", title: "Home page title in search results", type: "string", group: "seo", validation: (r) => r.required() }),
+    defineField({ name: "seoDescription", title: "Site description", type: "text", rows: 3, group: "seo", validation: (r) => r.required() }),
+    defineField({ name: "keywords", title: "Keywords", type: "array", group: "seo", of: [defineArrayMember({ type: "string" })], options: { layout: "tags" } }),
+    defineField({ name: "shareImage", title: "Share image", description: "Shown when a link to the site is shared. 1200 x 630 works best. Uses the logo if empty.", type: "image", group: "seo" }),
+  ],
+  preview: { prepare: () => ({ title: "Site settings" }) },
+});
