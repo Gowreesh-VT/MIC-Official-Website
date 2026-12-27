@@ -1,0 +1,48 @@
+/* The frames are pixel art: only their middle stretches, so corners stay square at any card size. */
+.card {
+  border: 14px solid transparent;
+  border-image-slice: 18 fill;
+  border-image-width: 14px;
+  image-rendering: pixelated;
+}
+
+.contact {
+  border: solid transparent;
+  border-width: 10px 24px;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' shape-rendering='crispEdges'%3E%3Cpath fill='%2319147C' d='M24 0h72v60H24zM12 5h96v50H12zM0 10h120v40H0z'/%3E%3Cpath fill='%23B435BF' d='M24 5h72v50H24zM12 10h96v40H12z'/%3E%3C/svg%3E")
+    10 24 fill / 10px 24px stretch;
+}
+
+/* The runner is as wide as the free track, so 100% always lands exactly on the far end. */
+.runner {
+  animation: run 14s linear infinite;
+}
+.facing {
+  animation: face 14s step-end infinite;
+}
+.mouthOpen {
+  animation: chomp 0.3s step-end infinite;
+}
+.mouthClosed {
+  opacity: 0;
+  animation: chomp 0.3s step-end -0.15s infinite;
+}
+.look {
+  animation: look 4s step-end infinite;
+}
+
+@keyframes run {
+  50% { transform: translateX(100%); }
+}
+@keyframes face {
+  0% { transform: scaleX(1); }
+  50% { transform: scaleX(-1); }
+}
+@keyframes chomp {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes look {
+  0% { transform: scaleX(1); }
+  50% { transform: scaleX(-1); }
+}

@@ -1,331 +1,80 @@
-"use client"; 
-import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import PageShell, { PageTitle } from "@/components/site/PageShell";
+import { PixelBird } from "@/components/site/Scene";
+import { getPage, getSettings, getSocials, pageMetadata, type Social } from "@/sanity/lib/content";
+import Pipe from "./_components/Pipe";
 
-// --- 1. CLOUDS (FIXED POSITIONS) ---
-const clouds = [
-  { src: "/images/cloud1.png", alt: "Cloud", width: 200, height: 100, style: { top: "10vh", left: "5vw", zIndex: 0 } },
-  { src: "/images/cloud2.png", alt: "Cloud", width: 180, height: 90,  style: { top: "5vh",  left: "20vw", zIndex: 0 } },
-  { src: "/images/cloud3.png", alt: "Cloud", width: 250, height: 125, style: { top: "8vh",  left: "52vw", zIndex: 0 } },
-  { src: "/images/cloud1.png", alt: "Cloud", width: 160, height: 80,  style: { top: "20vh", left: "85vw", zIndex: 0 } },
-  { src: "/images/cloud2.png", alt: "Cloud", width: 220, height: 110, style: { top: "75vh", left: "25vw", zIndex: 0 } },
-  { src: "/images/cloud3.png", alt: "Cloud", width: 190, height: 95,  style: { top: "65vh", left: "10vw", zIndex: 0 } },
-  { src: "/images/cloud2.png", alt: "Cloud", width: 380, height: 110, style: { top: "75vh", left: "72vw", zIndex: 0 } }
+export const generateMetadata = () => pageMetadata("connect", "/connect-with-us");
+
+/** Left to right: each link stands on its own pipe. */
+const LANES: { id: Social["id"]; icon: string; width: number; height: number; pipe: string; bob: number }[] = [
+  { id: "email", icon: "/images/mail.png", width: 132, height: 88, pipe: "h-[20dvh]", bob: 0 },
+  { id: "instagram", icon: "/images/instagram.png", width: 134, height: 134, pipe: "h-[34dvh] md:[@media(max-height:700px)]:h-[27dvh]", bob: 1.2 },
+  { id: "linkedin", icon: "/images/linkedin.png", width: 136, height: 135, pipe: "h-[14dvh]", bob: 2.4 },
 ];
 
-// --- 2. PIPES (ALIGNED & POSITIONED) ---
-const pipes = [
-  { type: "bottom", left: "12vw", height: "30vh" },
-  { type: "top", left: "38vw", height: "40vh" },
-  { type: "bottom", left: "65vw", height: "45vh" },
-  { type: "bottom", left: "85vw", height: "25vh" },
-];
-
-// --- 3. ICONS (Aligned to Pipes) ---
-const icons = [
-  {
-    href: "mailto:micvitcc@gmail.com",
-    src: "/images/mail.png",
-    alt: "Email",
-    width: 70,
-    height: 50,
-    left: "13.5vw", 
-    bottom: "40vh", 
-    aria: "Send Email",
-  },
-  {
-    href: "https://www.instagram.com/microsoft.innovations.vitc/?hl=en",
-    src: "/images/instagram.png",
-    alt: "Instagram",
-    width: 70,
-    height: 50,
-    left: "66.5vw", 
-    bottom: "55vh", 
-    aria: "Instagram",
-  },
-  {
-    href: "https://www.linkedin.com/company/microsoft-innovations-club-vitc/?originalSubdomain=in",
-    src: "/images/linkedin.png",
-    alt: "LinkedIn",
-    width: 70,
-    height: 50,
-    left: "86.5vw", 
-    bottom: "35vh", 
-    aria: "LinkedIn",
-  },
-];
-
-// --- 4. BIRD ---
-const bird = {
-  src: "/images/bird.png",
-  alt: "Flappy Bird",
-  width: 75,
-  height: 55,
-  left: "40vw", 
-  top: "70vh", 
-};
-
-const PIPE_BRANCH_HEIGHT = 80;
-const PIPE_WIDTH = 120;
-const PIPE_HEAD_WIDTH = 140;
-const PIPE_HEAD_HEIGHT = 50;
-
-
-export default function SocialPage() {
-  const [pageHeight, setPageHeight] = useState<number | null>(null);
-  const [screenSize, setScreenSize] = useState({ width: 0, height: 0 });
-  
-  // THEME STATE
-  const [isDarkMode, setIsDarkMode] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-
-  // 1. Theme Detection (From Projects Code)
-  useEffect(() => {
-    // Dimensions
-    if (typeof window !== 'undefined') {
-      setPageHeight(window.innerHeight);
-      setScreenSize({ width: window.innerWidth, height: window.innerHeight });
-    }
-
-    // Dark Mode Listener
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    setIsDarkMode(mediaQuery.matches);
-    
-    const handleChange = (e: MediaQueryListEvent) => setIsDarkMode(e.matches);
-    mediaQuery.addEventListener('change', handleChange);
-
-    // Simulate loading like in Projects page
-    const timer = setTimeout(() => setIsLoading(false), 500);
-
-    return () => {
-      mediaQuery.removeEventListener('change', handleChange);
-      clearTimeout(timer);
-    };
-  }, []);
-
-  // 2. Helper Functions
-  function getBranchCount(heightString: string) {
-    if (pageHeight === null) return 0;
-    const vhValue = parseFloat(heightString);
-    const heightPx = (vhValue / 100) * pageHeight;
-    return Math.ceil(heightPx / PIPE_BRANCH_HEIGHT);
-  }
-
-  const getResponsiveSize = (baseSize: number) => {
-    if (screenSize.width < 1024) return baseSize * 0.7; 
-    if (screenSize.width < 1366) return baseSize * 0.8; 
-    if (screenSize.width < 1920) return baseSize * 0.9; 
-    return baseSize; 
-  };
-
-  // 3. Theme Colors Logic (Exactly as requested)
-  const getThemeColors = () => ({
-    background: isDarkMode
-      ? 'linear-gradient(to bottom, #00040d 0%, #002855 100%)'
-      : 'linear-gradient(to bottom, #e0f2fe 0%, #87ceeb 100%)',
-    lineColor: isDarkMode ? '#0B3A79' : '#1e88e5',
-    borderColor: isDarkMode ? '#1e40af' : '#3b82f6',
-    textColor: isDarkMode ? 'text-white' : 'text-gray-900',
-    gridOpacity: isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(255, 255, 255, 0.3)',
-  });
-
-  if (pageHeight === null) return null;
-
-  const themeColors = getThemeColors();
+export default async function ConnectPage() {
+  const [page, { email }, socials] = await Promise.all([getPage("connect"), getSettings(), getSocials()]);
 
   return (
-    <div
-      className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden"
-      style={{
-        width: "100vw",
-        height: "100vh",
-        // THE EXACT BACKGROUND LOGIC FROM YOUR SNIPPET:
-        backgroundImage: `
-          linear-gradient(to right, ${themeColors.gridOpacity} 1px, transparent 1px),
-          linear-gradient(to bottom, ${themeColors.gridOpacity} 1px, transparent 1px),
-          ${themeColors.background}
-        `,
-        backgroundSize: '30px 30px, 30px 30px, 100% 100%',
-        backgroundRepeat: 'repeat, repeat, no-repeat',
-        backgroundPosition: 'top left, top left, center',
-        userSelect: 'none',
-        touchAction: 'none',
-      }}
-    >
-      {/* GLOBAL STYLES FOR ANIMATION */}
-      <style jsx global>{`
-        @keyframes floatCloud {
-          0% { transform: translateY(0px); }
-          50% { transform: translateY(-20px); }
-          100% { transform: translateY(0px); }
-        }
-    
-      `}</style>
-
-      {/* Loading State (Optional, but included in your snippet) */}
-      {isLoading ? (
-         <div style={{ opacity: 0 }}></div> 
-      ) : (
+    <PageShell
+      title={page.title}
+      header={
+        <div className="justify-self-center border-[3px] border-black bg-[#FFB59F] px-2 py-2 md:border-4 md:px-3 md:py-3 lg:px-6">
+          <PageTitle>{page.title}</PageTitle>
+        </div>
+      }
+      decor={
         <>
-
-            {/* Clouds */}
-            {clouds.map((cloud, i) => (
-                <Image
-                key={i}
-                src={cloud.src}
-                alt={cloud.alt}
-                width={getResponsiveSize(cloud.width)}
-                height={getResponsiveSize(cloud.height)}
-                style={{
-                    position: "absolute",
-                    top: cloud.style.top,
-                    left: cloud.style.left,
-                    zIndex: 0, 
-                    pointerEvents: "none",
-                    filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.10))",
-                    opacity: 0.9,
-                    maxWidth: "20vw", 
-                    height: "auto",
-                    animation: `floatCloud ${4 + i % 3}s ease-in-out infinite`,
-                    animationDelay: `${i * 0.5}s`
-                }}
-                priority
-                />
-            ))}
-
-            {/* Pipes */}
-            {pipes.map((pipe, i) => {
-                const branchCount = getBranchCount(pipe.height);
-                const responsivePipeWidth = getResponsiveSize(PIPE_WIDTH);
-                const responsiveHeadWidth = getResponsiveSize(PIPE_HEAD_WIDTH);
-                const responsiveHeadHeight = getResponsiveSize(PIPE_HEAD_HEIGHT);
-
-                const isTop = pipe.type === "top";
-
-                return (
-                <div
-                    key={i}
-                    style={{
-                    position: "absolute",
-                    left: pipe.left,
-                    top: isTop ? "0" : "auto",
-                    bottom: isTop ? "auto" : "0",
-                    width: responsivePipeWidth,
-                    height: "auto",
-                    zIndex: 1,
-                    display: "flex",
-                    flexDirection: "column", 
-                    alignItems: "center",
-                    pointerEvents: "none",
-                    }}
-                >
-                    {isTop && (
-                    <>
-                        <div style={{ position: "relative", width: responsivePipeWidth, height: pipe.height, overflow: 'hidden' }}>
-                        {Array.from({ length: branchCount }).map((_, idx) => (
-                            <Image
-                            key={idx}
-                            src="/images/pipebranch.png"
-                            alt=""
-                            width={responsivePipeWidth}
-                            height={PIPE_BRANCH_HEIGHT}
-                            style={{ width: "100%", height: PIPE_BRANCH_HEIGHT, position: "absolute", bottom: idx * PIPE_BRANCH_HEIGHT }}
-                            />
-                        ))}
-                        </div>
-                        <div style={{ zIndex: 2 }}> 
-                        <Image
-                            src="/images/pipehead.png"
-                            alt=""
-                            width={responsiveHeadWidth}
-                            height={responsiveHeadHeight}
-                            style={{ width: responsiveHeadWidth, height: responsiveHeadHeight, transform: "scaleY(-1)" }}
-                        />
-                        </div>
-                    </>
-                    )}
-
-                    {!isTop && (
-                    <>
-                        <div style={{ zIndex: 2, marginBottom: -1 }}> 
-                        <Image
-                            src="/images/pipehead.png"
-                            alt=""
-                            width={responsiveHeadWidth}
-                            height={responsiveHeadHeight}
-                            style={{ width: responsiveHeadWidth, height: responsiveHeadHeight }}
-                        />
-                        </div>
-                        <div style={{ position: "relative", width: responsivePipeWidth, height: pipe.height, overflow: 'hidden' }}>
-                        {Array.from({ length: branchCount }).map((_, idx) => (
-                            <Image
-                            key={idx}
-                            src="/images/pipebranch.png"
-                            alt=""
-                            width={responsivePipeWidth}
-                            height={PIPE_BRANCH_HEIGHT}
-                            style={{ width: "100%", height: PIPE_BRANCH_HEIGHT, position: "absolute", top: idx * PIPE_BRANCH_HEIGHT }}
-                            />
-                        ))}
-                        </div>
-                    </>
-                    )}
-                </div>
-                );
-            })}
-
-            {/* Social Icons */}
-            {icons.map((icon, i) => (
-                <a
-                key={i}
-                href={icon.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={icon.aria}
-                style={{
-                    position: "absolute",
-                    left: icon.left,
-                    bottom: icon.bottom,
-                    zIndex: 3,
-                    transition: "transform 0.2s",
-                    cursor: "pointer",
-                }}
-                onMouseEnter={(e) => { e.currentTarget.style.transform = "scale(1.1) translateY(-5px)"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.transform = "scale(1) translateY(0)"; }}
-                >
-                <Image 
-                    src={icon.src} 
-                    alt={icon.alt} 
-                    width={getResponsiveSize(icon.width)} 
-                    height={getResponsiveSize(icon.height)}
-                    style={{ width: "auto", height: "auto" }}
-                />
-                </a>
-            ))}
-
-            {/* Bird */}
-            <div
-                style={{
-                position: "absolute",
-                left: bird.left,
-                top: bird.top,
-                zIndex: 2,
-                animation: "floatBird 2s ease-in-out infinite",
-                }}
-            >
-                <Image
-                src={bird.src}
-                alt={bird.alt}
-                width={getResponsiveSize(bird.width)}
-                height={getResponsiveSize(bird.height)}
-                style={{
-                    maxWidth: "10vw",
-                    height: "auto",
-                }}
-                />
-            </div>
+          {/* Hangs behind the title and note, between the first two lanes. */}
+          <div className="absolute left-1/3 top-0 z-10 -translate-x-1/2">
+            <Pipe hanging className="h-[35dvh] md:h-[44dvh] [@media(max-height:480px)]:hidden" />
+          </div>
+          <PixelBird className="left-[9%] top-[44%] z-10 md:left-1/3 md:top-[62%] md:-translate-x-1/2" />
         </>
-      )}
-    </div>
+      }
+      contentClassName="flex min-h-full flex-col !px-2 !pb-0 md:!px-8"
+    >
+      <div className="mx-auto flex w-full max-w-3xl flex-col items-center justify-center border-[3px] border-black bg-[#FFDED6] px-2 py-1 text-center font-ibm-plex-mono text-sm text-black md:w-fit md:flex-row md:gap-2 md:border-4 md:px-4 lg:text-base">
+        <p className="text-balance pt-1 md:pt-0">{page.intro}</p>
+        <a
+          href={`mailto:${email}`}
+          className="inline-flex min-h-10 items-center break-all font-bold text-[#A93710] underline underline-offset-4 hover:text-black"
+        >
+          {email}
+        </a>
+      </div>
+
+      <ul className="grid flex-1 grid-cols-3 items-end pt-6">
+        {LANES.map((lane) => {
+          const { label, href } = socials.find((s) => s.id === lane.id)!;
+          const external = href.startsWith("http");
+          return (
+            <li key={lane.id} className="flex flex-col items-center">
+              <a
+                href={href}
+                {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                className="group mb-2 flex flex-col items-center gap-2 md:mb-3"
+              >
+                <span className="animate-bob" style={{ animationDelay: `${-lane.bob}s` }}>
+                  <Image
+                    src={lane.icon}
+                    alt=""
+                    width={lane.width}
+                    height={lane.height}
+                    className="h-auto w-12 transition-transform duration-150 group-hover:-translate-y-1 group-hover:scale-110 md:w-[68px]"
+                  />
+                </span>
+                <span className="border-2 border-black bg-[#FFDED6] px-[3px] py-2 font-press-start text-[10px] leading-none text-black transition-colors group-hover:bg-[#A93710] group-hover:text-white md:border-4 md:px-3 md:text-sm md:leading-none">
+                  {label}
+                  {external && <span className="sr-only"> (opens in a new tab)</span>}
+                </span>
+              </a>
+              <Pipe className={lane.pipe} />
+            </li>
+          );
+        })}
+      </ul>
+    </PageShell>
   );
 }
