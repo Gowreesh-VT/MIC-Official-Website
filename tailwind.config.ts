@@ -13,9 +13,9 @@ const config: Config = {
         foreground: "var(--foreground)",
       },
       fontFamily: {
-        'press-start': ['"Press Start 2P"', 'cursive'],
-        'super-mario': ['"SuperMario85"', '"Press Start 2P"', 'cursive'],
-        'ibm-plex-mono': ['"IBM Plex Mono"', 'monospace'],
+        'press-start': ['var(--font-press-start-2p)', 'monospace'],
+        'super-mario': ['"SuperMario85"', 'var(--font-press-start-2p)', 'monospace'],
+        'ibm-plex-mono': ['var(--font-ibm-plex-mono)', 'monospace'],
       },
     },
   },

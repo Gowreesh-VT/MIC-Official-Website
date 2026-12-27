@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Press_Start_2P } from "next/font/google";
+import { IBM_Plex_Mono, Press_Start_2P } from "next/font/google";
 import "./globals.css";
-import ConditionalNavbar from "@/components/ConditionalNavbar";
+import SiteChrome from "@/components/site/SiteChrome";
+import { SITE_URL } from "@/lib/site";
+import { getSettings } from "@/sanity/lib/content";
 
 const pressStart2P = Press_Start_2P({
   weight: "400",
@@ -9,74 +11,69 @@ const pressStart2P = Press_Start_2P({
   variable: "--font-press-start-2p",
 });
 
+const ibmPlexMono = IBM_Plex_Mono({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-ibm-plex-mono",
+});
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
+  themeColor: "#1188EE",
 };
 
-export const metadata: Metadata = {
-  title: "Microsoft Innovation Club | VIT Chennai - Official Website",
-  description:
-    "Explore innovation, technology, and entrepreneurship with the Microsoft Innovation Club at VIT Chennai. Join us for hackathons, workshops, and projects that shape the future.",
-  keywords: [
-    "Microsoft Innovation Club",
-    "VIT Chennai",
-    "VITC",
-    "student club",
-    "hackathons",
-    "workshops",
-    "tech community",
-    "entrepreneurship",
-    "innovation",
-    "coding club",
-  ],
-  authors: [{ name: "Microsoft Innovation Club VIT Chennai" }],
-  creator: "Microsoft Innovation Club VIT Chennai",
-  publisher: "Microsoft Innovation Club VIT Chennai",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+export async function generateMetadata(): Promise<Metadata> {
+  const { name, seoTitle, seoDescription, keywords, shareImage } = await getSettings();
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: seoTitle, template: `%s | ${name}` },
+    description: seoDescription,
+    keywords,
+    authors: [{ name }],
+    creator: name,
+    publisher: name,
+    robots: {
       index: true,
       follow: true,
-      "max-snippet": -1,
-      "max-image-preview": "large",
-      "max-video-preview": -1,
-    },
-  },
-  openGraph: {
-    type: "website",
-    url: "https://www.microsoftinnovations.club",
-    title: "Microsoft Innovation Club | VIT Chennai",
-    description:
-      "Official website of the Microsoft Innovation Club at VIT Chennai. Discover events, hackathons, and opportunities to innovate with us.",
-    siteName: "MIC VIT Chennai",
-    images: [
-      {
-        url: "https://www.microsoftinnovations.club/mic_logo_pixel.svg",
-        width: 512,
-        height: 512,
-        alt: "Microsoft Innovation Club VIT Chennai Logo",
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-snippet": -1,
+        "max-image-preview": "large",
+        "max-video-preview": -1,
       },
-    ],
-  },
-  alternates: {
-    canonical: "https://www.microsoftinnovations.club",
-  },
-};
+    },
+    openGraph: {
+      type: "website",
+      url: "/",
+      title: seoTitle,
+      description: seoDescription,
+      siteName: name,
+      images: [{ url: shareImage.src, alt: name }],
+    },
+  };
+}
 
+// Runs before first paint: the intro only plays on a session's first visit to "/".
+const INTRO_GATE = `try{if(location.pathname!=="/"||sessionStorage.getItem("mic-intro"))document.documentElement.dataset.intro="seen"}catch(e){}`;
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const { logo, name } = await getSettings();
+
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body className={`${pressStart2P.variable} antialiased`} suppressHydrationWarning>
-        {children}
-        <ConditionalNavbar />
+    <html
+      lang="en"
+      className={`${pressStart2P.variable} ${ibmPlexMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_GATE }} />
+      </head>
+      <body className="antialiased" suppressHydrationWarning>
+        <SiteChrome logo={logo} siteName={name}>
+          {children}
+        </SiteChrome>
       </body>
     </html>
   );
