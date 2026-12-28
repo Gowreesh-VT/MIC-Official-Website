@@ -37,6 +37,7 @@ export const structure: StructureResolver = (S) => {
       S.documentTypeListItem("galleryPhoto").title("Gallery"),
       grouped("teamMember", "Team", TEAM_GROUPS),
       S.documentTypeListItem("project").title("Projects"),
+      S.documentTypeListItem("libraryImage").title("Images"),
       S.divider(),
       S.listItem()
         .title("Page text")

@@ -1,12 +1,13 @@
 import type { SchemaTypeDefinition } from "sanity";
 import { event } from "./event";
 import { galleryPhoto } from "./galleryPhoto";
+import { libraryImage } from "./libraryImage";
 import { page } from "./page";
 import { project } from "./project";
 import { siteSettings } from "./siteSettings";
 import { teamMember } from "./teamMember";
 
-export const schemaTypes: SchemaTypeDefinition[] = [siteSettings, page, event, galleryPhoto, teamMember, project];
+export const schemaTypes: SchemaTypeDefinition[] = [siteSettings, page, event, galleryPhoto, teamMember, project, libraryImage];
 
 /** Types with a fixed set of documents: editors can change them but not add or remove any. */
 export const FIXED_TYPES = new Set(["siteSettings", "page"]);

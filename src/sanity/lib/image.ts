@@ -41,3 +41,9 @@ export function toImage(image: RawImage, maxWidth: number): SiteImage {
     focus: `${percent((x - left) / (1 - left - right))} ${percent((y - top) / (1 - top - bottom))}`,
   };
 }
+
+/** A link to share outside the site: web-sized, except formats that resizing would flatten. */
+export function shareUrl(assetRef: string) {
+  const image = builder.image(assetRef);
+  return /-(svg|gif)$/.test(assetRef) ? image.url() : image.width(2000).fit("max").auto("format").url();
+}

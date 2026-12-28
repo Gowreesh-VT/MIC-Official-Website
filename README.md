@@ -9,6 +9,7 @@ The website of the Microsoft Innovations Club, VIT Chennai. Built with Next.js; 
 Open `/studio` on the website and sign in with your Sanity account. Press **Publish** and the site updates on the next visit. No code or deployment is needed.
 
 - **New tenure:** add the new members with the new tenure, then change **Site settings → Current tenure**. Past members stay stored but are no longer shown.
+- **Other images:** posters, logos and similar go in **Images**. Upload one and press **Copy link** to use it anywhere.
 - **New editor:** invite them from the Sanity project's Members page.
 
 ## Running it locally
