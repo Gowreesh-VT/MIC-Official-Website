@@ -14,7 +14,7 @@ const FRAMES = ["aboutusaqua", "aboutusyellow", "aboutuspink"].map((name) => `/i
 export default async function AboutUsPage() {
   const page = await getPage("about");
   const [first, second, third] = (page.cards ?? []).map((card, i) => (
-    <InfoCard key={card._key} id={card._key} title={card.title} text={card.text} frame={FRAMES[i % FRAMES.length]} />
+    <InfoCard key={card._key} index={i} id={card._key} title={card.title} text={card.text} frame={FRAMES[i % FRAMES.length]} />
   ));
 
   return (
@@ -32,12 +32,13 @@ export default async function AboutUsPage() {
       {/* Characters live in their own rows (phones) or columns (desktop), so they never cover text. */}
       <div className="grid pt-10 lg:grid-cols-[minmax(0,1fr)_84px_minmax(0,1fr)_84px_minmax(0,1fr)]">
         {first}
-        <div className="mx-auto flex w-full max-w-lg items-center gap-3 pb-10 pt-8 lg:items-end lg:justify-center lg:py-6">
-          <PacManLane className="min-w-0 flex-1 lg:hidden" />
-          <Ghost colour="blue" />
+        <div className="py-10 lg:flex lg:items-end lg:justify-center lg:py-6">
+          <PacManLane className="lg:hidden" />
+          <Ghost colour="blue" className="hidden lg:block" />
         </div>
         {second}
-        <div className="flex justify-center pb-10 pt-8 lg:items-start lg:py-12">
+        <div className="flex justify-center gap-16 pb-12 pt-8 lg:items-start lg:py-12">
+          <Ghost colour="blue" className="lg:hidden" />
           <Ghost colour="orange" delay={1} />
         </div>
         {third}

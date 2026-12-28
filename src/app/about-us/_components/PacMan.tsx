@@ -1,4 +1,6 @@
 import styles from "../about.module.css";
+import { GhostSprite } from "./Ghost";
+import { toPath } from "./pixels";
 
 // K = black outline, Y = yellow. One character is one pixel.
 const OPEN = [
@@ -19,13 +21,6 @@ const OPEN = [
 ];
 const CLOSED = OPEN.map((row, y) => (y > 3 && y < 10 ? "KYYYYYYYYYYYYK" : row));
 
-const toPath = (rows: string[], colour: string) =>
-  rows
-    .flatMap((row, y) =>
-      [...row.matchAll(new RegExp(`${colour}+`, "g"))].map((m) => `M${m.index} ${y}h${m[0].length}v1h-${m[0].length}z`),
-    )
-    .join("");
-
 function Frame({ rows, className }: { rows: string[]; className: string }) {
   return (
     <g className={className}>
@@ -35,15 +30,42 @@ function Frame({ rows, className }: { rows: string[]; className: string }) {
   );
 }
 
-/** Pac-Man running back and forth along the full width of its parent row. Decoration only. */
+function PacMan() {
+  return (
+    <svg viewBox="0 0 14 14" shapeRendering="crispEdges" className="block h-auto w-full">
+      <Frame rows={OPEN} className={styles.frameA} />
+      <Frame rows={CLOSED} className={styles.frameB} />
+    </svg>
+  );
+}
+
+/**
+ * Pac-Man crosses the screen eating dots with a ghost behind him, then comes back
+ * chasing it. Runs edge to edge whatever the width of its parent. Decoration only.
+ */
 export default function PacManLane({ className = "" }: { className?: string }) {
   return (
-    <div aria-hidden="true" className={`pointer-events-none overflow-hidden pr-[42px] lg:pr-14 ${className}`}>
-      <div className={styles.runner}>
-        <svg viewBox="0 0 14 14" shapeRendering="crispEdges" className={`block w-[42px] max-w-none lg:w-14 ${styles.facing}`}>
-          <Frame rows={OPEN} className={styles.mouthOpen} />
-          <Frame rows={CLOSED} className={styles.mouthClosed} />
-        </svg>
+    <div aria-hidden="true" className={`${styles.lane} ${className}`}>
+      <div className={styles.dots}>
+        <div className={styles.eaten}>
+          <div className={styles.dotRow} />
+        </div>
+      </div>
+      <div className={styles.out}>
+        <div className={styles.actor}>
+          <PacMan />
+        </div>
+        <div className={`${styles.actor} ${styles.behind}`}>
+          <GhostSprite colour="red" chasing />
+        </div>
+      </div>
+      <div className={styles.back}>
+        <div className={`${styles.actor} -scale-x-100`}>
+          <PacMan />
+        </div>
+        <div className={`${styles.actor} ${styles.behind}`}>
+          <GhostSprite colour="scared" />
+        </div>
       </div>
     </div>
   );

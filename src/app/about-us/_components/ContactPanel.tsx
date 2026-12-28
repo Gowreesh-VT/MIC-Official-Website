@@ -12,7 +12,7 @@ export default async function ContactPanel({ title }: { title: string }) {
       <Ghost colour="red" delay={1.5} className="mr-4 justify-self-end sm:order-last sm:mr-0" />
       <section
         aria-labelledby="contact-us"
-        className={`col-span-2 px-2 pb-4 pt-3 text-center sm:col-span-1 ${styles.contact}`}
+        className={`col-span-2 px-2 pb-4 pt-3 text-center sm:col-span-1 ${styles.contact} ${styles.pop} ${styles.onScroll} [--i:3]`}
       >
         <h2 id="contact-us" className="font-press-start text-base text-white md:text-xl">
           {title}
