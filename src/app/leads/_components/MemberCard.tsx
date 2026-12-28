@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import SanityImage from "@/components/site/SanityImage";
 import { useState } from "react";
 import type { Member } from "@/sanity/lib/content";
@@ -19,7 +20,7 @@ interface MemberCardProps extends Member {
   eager: boolean;
 }
 
-export default function MemberCard({ name, role, photo, eager }: MemberCardProps) {
+export default function MemberCard({ name, role, photo, linkedin, eager }: MemberCardProps) {
   const [failed, setFailed] = useState(false);
   const hasLongWord = name.split(" ").some((word) => word.length > 10);
 
@@ -34,14 +35,27 @@ export default function MemberCard({ name, role, photo, eager }: MemberCardProps
       </p>
 
       <div className="flex min-h-[150px] flex-1 items-center justify-between gap-3 rounded-[15px] bg-[#FFDED6] py-4 pl-3 pr-3 min-[360px]:pl-4 min-[360px]:pr-5">
-        <h2
-          className={`min-w-0 font-press-start uppercase leading-relaxed text-[#1B1B1B] ${
-            hasLongWord ? "text-xs" : "text-sm"
-          }`}
-        >
-          {/* Keep a trailing initial on the same line as the word before it. */}
-          {name.replace(/ (\S)$/, "\u00a0$1")}
-        </h2>
+        <div className="min-w-0">
+          <h2
+            className={`font-press-start uppercase leading-relaxed text-[#1B1B1B] ${
+              hasLongWord ? "text-xs" : "text-sm"
+            }`}
+          >
+            {/* Keep a trailing initial on the same line as the word before it. */}
+            {name.replace(/ (\S)$/, "\u00a0$1")}
+          </h2>
+          {linkedin && (
+            <a
+              href={linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${name} on LinkedIn (opens in a new tab)`}
+              className="mt-3 block w-10 transition-transform duration-150 hover:-translate-y-0.5"
+            >
+              <Image src="/linkedin_pixel.svg" alt="" width={40} height={40} className="h-auto w-full" />
+            </a>
+          )}
+        </div>
 
         {/* Initials sit underneath, so they also cover the time a photo takes to load. */}
         <div className="relative h-[92px] w-[88px] shrink-0 overflow-hidden border-4 border-black bg-[#A93710] min-[360px]:h-[107px] min-[360px]:w-[104px]">

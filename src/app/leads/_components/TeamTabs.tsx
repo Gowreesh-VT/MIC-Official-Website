@@ -1,10 +1,12 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import EmptyState from "@/components/site/EmptyState";
 import { PixelBird } from "@/components/site/Scene";
-import type { Member, TeamGroup } from "@/sanity/lib/content";
+import type { Team, TeamGroup } from "@/sanity/lib/content";
 import MemberCard from "./MemberCard";
+import styles from "./Team.module.css";
+import TenurePicker, { useTenure } from "./TenurePicker";
 
 // The ids are the values stored in Sanity (see TEAM_GROUPS), not the names visitors see.
 const TABS: { id: TeamGroup; label: string; width: string }[] = [
@@ -13,14 +15,14 @@ const TABS: { id: TeamGroup; label: string; width: string }[] = [
   { id: "departments", label: "Department Leads", width: "" },
 ];
 
-interface TeamTabsProps {
-  members: Member[];
+interface TeamTabsProps extends Team {
   emptyTitle?: string;
   emptyText?: string;
 }
 
-export default function TeamTabs({ members, emptyTitle, emptyText }: TeamTabsProps) {
+export default function TeamTabs({ tenures, members, emptyTitle, emptyText }: TeamTabsProps) {
   const [selected, setSelected] = useState(0);
+  const [tenure, setTenure] = useTenure(tenures);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const onKeyDown = (e: KeyboardEvent) => {
@@ -38,12 +40,13 @@ export default function TeamTabs({ members, emptyTitle, emptyText }: TeamTabsPro
 
   return (
     <>
-      <div className="relative mx-auto mb-8 w-full max-w-[343px] sm:w-fit sm:max-w-none">
+      <div className="relative mx-auto mb-8 flex w-full max-w-[343px] flex-col items-center gap-4 sm:w-fit sm:max-w-none xl:flex-row xl:gap-8">
+        {tenures.length > 1 && <TenurePicker tenures={tenures} tenure={tenure} onChange={setTenure} />}
         <div
           role="tablist"
           aria-label="Team groups"
           onKeyDown={onKeyDown}
-          className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5"
+          className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5"
         >
           {TABS.map((tab, i) => {
             const active = i === selected;
@@ -83,7 +86,7 @@ export default function TeamTabs({ members, emptyTitle, emptyText }: TeamTabsPro
       </div>
 
       {TABS.map((tab, i) => {
-        const group = members.filter((member) => member.group === tab.id);
+        const group = members.filter((member) => member.tenure === tenure && member.group === tab.id);
         return (
         <div
           key={tab.id}
@@ -93,9 +96,10 @@ export default function TeamTabs({ members, emptyTitle, emptyText }: TeamTabsPro
           hidden={i !== selected}
         >
           {group.length === 0 && <EmptyState title={emptyTitle} text={emptyText} />}
-          <ul className={`mx-auto flex flex-wrap justify-center gap-5 md:gap-y-7 ${tab.width}`}>
-            {group.map((member) => (
-              <li key={member._id} className="flex w-full max-w-[323px]">
+          {/* A new key for each tenure, so its cards are dealt again. */}
+          <ul key={tenure} className={`mx-auto flex flex-wrap justify-center gap-5 md:gap-y-7 ${tab.width}`}>
+            {group.map((member, n) => (
+              <li key={member._id} className={`flex w-full max-w-[323px] ${styles.deal}`} style={{ "--n": Math.min(n, 12) } as CSSProperties}>
                 <MemberCard {...member} eager={i === selected} />
               </li>
             ))}

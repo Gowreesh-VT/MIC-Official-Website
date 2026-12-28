@@ -31,7 +31,7 @@ export const siteSettings = defineType({
     defineField({
       name: "tenure",
       title: "Current tenure",
-      description: "Meet the Team only shows members with this tenure, e.g. 2026-2027.",
+      description: "The team page opens on this tenure, e.g. 2026-2027. Visitors can pick earlier ones there.",
       type: "string",
       group: "general",
       validation: (r) => r.required().regex(/^\d{4}-\d{4}$/, { name: "tenure like 2026-2027" }),

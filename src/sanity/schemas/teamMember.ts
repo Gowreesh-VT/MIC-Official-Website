@@ -18,11 +18,19 @@ export const teamMember = defineType({
     defineField({
       name: "tenure",
       title: "Tenure",
-      description: "Only members of the current tenure (see Site settings) appear on the site.",
+      description: "The site opens on the current tenure (see Site settings). Visitors can pick past ones; a later one stays hidden until it becomes current.",
       type: "string",
       validation: (r) => r.required().regex(/^\d{4}-\d{4}$/, { name: "tenure like 2026-2027" }),
     }),
     defineField({ name: "photo", title: "Photo", description: "Without a photo the card shows the member's initials.", type: "image", options: { hotspot: true } }),
+    defineField({
+      name: "linkedin",
+      title: "LinkedIn",
+      description: "Full link to their profile. Leave empty to show no LinkedIn button.",
+      type: "url",
+      validation: (r) =>
+        r.uri({ scheme: ["https"] }).custom((url) => !url || /^https:\/\/([\w-]+\.)?linkedin\.com\//.test(url) || "Use a link that starts with https://www.linkedin.com/"),
+    }),
     defineField({ name: "order", title: "Position", description: "Lower numbers come first within the group.", type: "number", initialValue: 100, validation: (r) => r.required().integer() }),
   ],
   orderings: [{ title: "Position", name: "order", by: [{ field: "order", direction: "asc" }] }],
