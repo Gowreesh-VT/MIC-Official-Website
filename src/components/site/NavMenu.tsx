@@ -34,7 +34,7 @@ export default function NavMenu({ pathname }: { pathname: string }) {
         <nav
           id="site-menu"
           aria-label="Site"
-          className="retro-scroll max-h-[calc(100dvh-110px)] w-60 overflow-y-auto border-[3px] border-[#1B7A9E] bg-[#0A1E3C]/95 p-2 font-press-start"
+          className="retro-scroll max-h-[calc(100dvh-110px)] w-[272px] overflow-y-auto border-[3px] border-[#1B7A9E] bg-[#0A1E3C]/95 p-2 font-press-start"
         >
           {NAV_ITEMS.map((item) => {
             const current = pathname === item.href;

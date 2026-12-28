@@ -1,4 +1,5 @@
 import Image from "next/image";
+import JoinButton from "@/components/site/JoinButton";
 import PageShell, { PageTitle } from "@/components/site/PageShell";
 import { PixelBird } from "@/components/site/Scene";
 import { getPage, getSettings, getSocials, pageMetadata, type Social } from "@/sanity/lib/content";
@@ -14,7 +15,7 @@ const LANES: { id: Social["id"]; icon: string; width: number; height: number; pi
 ];
 
 export default async function ConnectPage() {
-  const [page, { email }, socials] = await Promise.all([getPage("connect"), getSettings(), getSocials()]);
+  const [page, { email, join }, socials] = await Promise.all([getPage("connect"), getSettings(), getSocials()]);
 
   return (
     <PageShell
@@ -44,6 +45,8 @@ export default async function ConnectPage() {
           {email}
         </a>
       </div>
+
+      <JoinButton join={join} className="mt-4 self-center" />
 
       <ul className="grid flex-1 grid-cols-3 items-end pt-6">
         {LANES.map((lane) => {

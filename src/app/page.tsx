@@ -3,6 +3,7 @@ import Image from "next/image";
 import HomeMenu from "@/components/home/HomeMenu";
 import Intro from "@/components/home/Intro";
 import GroundTicker from "@/components/site/GroundTicker";
+import JoinButton from "@/components/site/JoinButton";
 import { Backdrop, PixelBird, PixelCloud, SKY } from "@/components/site/Scene";
 import { getSettings, getSocials } from "@/sanity/lib/content";
 
@@ -67,6 +68,7 @@ export default async function HomePage() {
           <div className="mt-[clamp(8px,2svh,24px)]">
             <HomeMenu />
           </div>
+          <JoinButton join={settings.join} className="mt-[clamp(10px,2.5svh,28px)]" />
         </main>
 
         <GroundTicker className="relative z-10" />

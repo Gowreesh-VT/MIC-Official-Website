@@ -5,8 +5,9 @@ export const SITE_URL = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 
 export const NAV_ITEMS = [
   { id: "home", label: "Home", href: "/" },
   { id: "about", label: "About Us", href: "/about-us" },
-  { id: "board", label: "Board", href: "/leads" },
+  { id: "board", label: "Our Team", href: "/leads" },
   { id: "gallery", label: "Gallery", href: "/gallery" },
   { id: "events", label: "Events", href: "/events" },
   { id: "projects", label: "Projects", href: "/projects" },
+  { id: "connect", label: "Connect With Us", href: "/connect-with-us" },
 ] as const;

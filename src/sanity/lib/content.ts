@@ -17,12 +17,17 @@ export interface SiteSettings {
   seoDescription: string;
   keywords: string[];
   shareImage: SiteImage;
+  /** Null while recruitment is closed. */
+  join: { label: string; href: string } | null;
 }
 
-type RawSettings = Omit<SiteSettings, "logo" | "shareImage" | "keywords"> & {
+type RawSettings = Omit<SiteSettings, "logo" | "shareImage" | "keywords" | "join"> & {
   logo: RawImage;
   shareImage: RawImage | null;
   keywords: string[] | null;
+  joinOpen?: boolean;
+  joinUrl?: string;
+  joinLabel?: string;
 };
 
 export async function getSettings(): Promise<SiteSettings> {
@@ -35,6 +40,7 @@ export async function getSettings(): Promise<SiteSettings> {
     logo: toImage(raw.logo, 600),
     shareImage: toImage(raw.shareImage ?? raw.logo, 1200),
     keywords: raw.keywords ?? [],
+    join: raw.joinOpen && raw.joinUrl ? { label: raw.joinLabel || "Join the club", href: raw.joinUrl } : null,
   };
 }
 
