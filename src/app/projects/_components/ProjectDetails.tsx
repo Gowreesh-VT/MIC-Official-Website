@@ -1,8 +1,9 @@
-import { useRef } from "react";
-import Image from "next/image";
+import { useRef, type CSSProperties } from "react";
+import Critter from "@/components/site/Critter";
 import SanityImage from "@/components/site/SanityImage";
 import type { Project } from "@/sanity/lib/content";
-import BallOnPodium from "./BallOnPodium";
+import PixelBall from "./PixelBall";
+import styles from "./Projects.module.css";
 
 const STATUS_COLOR: Record<Project["status"], string> = {
   Completed: "bg-[#4ade80]",
@@ -15,27 +16,30 @@ const LINK =
 
 interface ProjectDetailsProps {
   project: Project;
+  index: number;
+  /** 1 after "next", -1 after "previous": the side the new project slides in from. */
+  direction: number;
   position: string;
   onPrev: () => void;
   onNext: () => void;
 }
 
-export default function ProjectDetails({ project, position, onPrev, onNext }: ProjectDetailsProps) {
+export default function ProjectDetails({ project, index, direction, position, onPrev, onNext }: ProjectDetailsProps) {
   const top = useRef<HTMLDivElement>(null);
   const toTop = () => top.current?.parentElement?.scrollTo(0, 0);
 
   return (
     <div ref={top}>
-      <div className="grid gap-4 rounded-xl border-4 border-black bg-white p-3 md:grid-cols-[1.25fr_1fr] md:gap-6 md:p-5">
+      <div
+        key={project._id}
+        style={{ "--from": direction } as CSSProperties}
+        className={`${styles.slide} grid gap-4 rounded-xl border-4 border-black bg-white p-3 md:grid-cols-[1.25fr_1fr] md:gap-6 md:p-5`}
+      >
         <div>
           <div className="flex items-center gap-3">
-            <Image
-              src="/images/projects_page_new/project_opened/pokeball-open.svg"
-              alt=""
-              width={287}
-              height={318}
-              className="-my-1 h-auto w-[72px] shrink-0"
-            />
+            <span aria-hidden="true" className={`-my-1 block w-20 shrink-0 ${styles.popOut}`}>
+              <Critter index={index} className="w-full" />
+            </span>
             <p className="font-press-start text-[10px] leading-loose text-black">
               Status:{" "}
               <span className={`inline-block whitespace-nowrap border-2 border-black px-2 ${STATUS_COLOR[project.status]}`}>
@@ -73,7 +77,6 @@ export default function ProjectDetails({ project, position, onPrev, onNext }: Pr
 
         {project.screenshot ? (
           <SanityImage
-            key={project._id}
             src={project.screenshot.src}
             alt={project.screenshot.alt || `Screenshot of ${project.title}`}
             width={project.screenshot.width}
@@ -84,7 +87,7 @@ export default function ProjectDetails({ project, position, onPrev, onNext }: Pr
         ) : (
           <div className="flex min-h-[180px] flex-col items-center justify-center gap-4 rounded-lg border-4 border-black bg-[#BFE6FA] p-4">
             <span className="block w-28">
-              <BallOnPodium src={project.ball.src} />
+              <PixelBall color={project.ballColor} index={index} />
             </span>
             <p className="text-center font-press-start text-[10px] leading-normal text-black">Preview coming soon</p>
           </div>
@@ -107,13 +110,6 @@ export default function ProjectDetails({ project, position, onPrev, onNext }: Pr
               toTop();
             }} points="8,5 17,12 8,19" />
         </div>
-        <Image
-          src="/images/projects_page_new/project_opened/Wartortle.svg"
-          alt=""
-          width={276}
-          height={231}
-          className="h-auto w-14 md:w-16"
-        />
       </div>
     </div>
   );

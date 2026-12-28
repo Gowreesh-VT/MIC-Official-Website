@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { useReducedMotion } from "framer-motion";
 import RetroModal from "@/components/site/RetroModal";
 import type { Project } from "@/sanity/lib/content";
-import BallOnPodium from "./BallOnPodium";
 import { CreatureRow } from "./Creatures";
+import PixelBall from "./PixelBall";
 import ProjectDetails from "./ProjectDetails";
 
 const PLATE =
@@ -14,17 +13,18 @@ const BALL = "block w-[clamp(104px,34vw,150px)] md:w-[clamp(100px,calc(30dvh-72p
 
 /** The shelf always shows at least this many balls; the spare ones are greyed out as "Coming soon". */
 const SHELF_SIZE = 6;
-const EMPTY_BALL = "/images/projects_page_new/Pokeball (5).png";
 
 export default function ProjectShelf({ projects, intro }: { projects: Project[]; intro?: string }) {
   const emptySlots = Math.max(0, SHELF_SIZE - projects.length);
   const [openingId, setOpeningId] = useState<string | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
-  const reducedMotion = useReducedMotion();
+  const [direction, setDirection] = useState(0);
 
   const project = selected === null ? null : projects[selected];
-  const step = (by: number) =>
+  const step = (by: number) => {
+    setDirection(by);
     setSelected((i) => (i === null ? i : (i + by + projects.length) % projects.length));
+  };
 
   return (
     <>
@@ -40,14 +40,16 @@ export default function ProjectShelf({ projects, intro }: { projects: Project[];
               aria-haspopup="dialog"
               onClick={() => {
                 if (openingId !== null) return;
-                if (reducedMotion) setSelected(index);
+                setDirection(0);
+                if (matchMedia("(prefers-reduced-motion: reduce)").matches) setSelected(index);
                 else setOpeningId(p._id);
               }}
               className="group flex w-full flex-col items-center"
             >
               <span className={BALL}>
-                <BallOnPodium
-                  src={p.ball.src}
+                <PixelBall
+                  color={p.ballColor}
+                  index={index}
                   opening={openingId === p._id}
                   onOpened={() => {
                     setOpeningId(null);
@@ -62,7 +64,7 @@ export default function ProjectShelf({ projects, intro }: { projects: Project[];
         {Array.from({ length: emptySlots }, (_, i) => (
           <li key={`empty-${i}`} className="flex flex-col items-center">
             <span className={BALL}>
-              <BallOnPodium src={EMPTY_BALL} empty />
+              <PixelBall index={projects.length + i} empty />
             </span>
             <span className={`${PLATE} bg-[#D9D9D9] text-[#404040]`}>Coming soon</span>
           </li>
@@ -80,6 +82,8 @@ export default function ProjectShelf({ projects, intro }: { projects: Project[];
         {project && (
           <ProjectDetails
             project={project}
+            index={selected ?? 0}
+            direction={direction}
             position={`${(selected ?? 0) + 1} / ${projects.length}`}
             onPrev={() => step(-1)}
             onNext={() => step(1)}

@@ -1,0 +1,101 @@
+/* Only transform and opacity are animated, so nothing here causes layout or repaint work. */
+
+.drop {
+  animation: drop 0.6s cubic-bezier(0.3, 0, 0.6, 1) calc(var(--i) * 80ms) backwards;
+}
+@keyframes drop {
+  0% { transform: translateY(-60vh); }
+  55% { transform: translateY(0); animation-timing-function: ease-out; }
+  72% { transform: translateY(-14%); animation-timing-function: ease-in; }
+  88% { transform: translateY(0); animation-timing-function: ease-out; }
+  94% { transform: translateY(-4%); animation-timing-function: ease-in; }
+}
+
+/* Now and then a ball rocks, one after the other. */
+.ball {
+  transform-origin: 50% 100%;
+  animation: rock 7s ease-in-out calc(2s + var(--i) * 1.4s) infinite;
+}
+@keyframes rock {
+  0%, 9%, 100% { transform: none; }
+  2% { transform: rotate(-11deg); }
+  4% { transform: rotate(9deg); }
+  6% { transform: rotate(-5deg); }
+}
+
+.hop {
+  transition: transform 0.15s ease-out;
+}
+:global(.group):hover .hop,
+:global(.group):focus-visible .hop {
+  transform: translateY(-7%);
+}
+
+.lid {
+  transform-origin: 1px 12px;
+}
+.opening .ball {
+  animation: shake 0.45s ease-in-out;
+}
+@keyframes shake {
+  20% { transform: rotate(-16deg); }
+  45% { transform: rotate(14deg); }
+  70% { transform: rotate(-9deg); }
+}
+.opening .lid {
+  animation: lid 0.2s cubic-bezier(0.2, 1.6, 0.5, 1) 0.45s forwards;
+}
+@keyframes lid {
+  to { transform: translateY(-1px) rotate(-22deg); }
+}
+.glow {
+  transform-origin: 12px 12px;
+  animation: glow 0.35s ease-out 0.45s both;
+}
+@keyframes glow {
+  from { opacity: 0; transform: scale(0.4); }
+}
+/* Holds the whole sequence: its end opens the project. */
+.sparks {
+  animation: hold 0.85s linear;
+}
+@keyframes hold {
+  to { opacity: 1; }
+}
+.spark {
+  opacity: 0;
+  animation: spark 0.4s ease-out 0.45s;
+}
+@keyframes spark {
+  0% { opacity: 1; transform: translateY(4px); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+
+/* Creatures jump on the spot; their blinking and breathing is inside the SVG files. */
+.jump {
+  transform-origin: 50% 100%;
+  animation: jump 5s ease-in-out var(--wait, 0s) infinite;
+}
+@keyframes jump {
+  0%, 76%, 100% { transform: none; }
+  79% { transform: scale(1.08, 0.88); }
+  85% { transform: translateY(-26%) scale(0.95, 1.05); }
+  91% { transform: scale(1.08, 0.9); }
+  95% { transform: none; }
+}
+
+/* Project window */
+.popOut {
+  transform-origin: 50% 100%;
+  animation: popOut 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.1s backwards;
+}
+@keyframes popOut {
+  from { opacity: 0; transform: translateY(40%) scale(0.2); }
+}
+.slide {
+  animation: slide 0.25s ease-out;
+}
+@keyframes slide {
+  from { opacity: 0; transform: translateX(calc(var(--from, 0) * 28px)); }
+}

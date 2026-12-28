@@ -1,31 +1,24 @@
-import Image from "next/image";
+import type { CSSProperties } from "react";
+import Critter from "@/components/site/Critter";
 import { PixelBird } from "@/components/site/Scene";
+import styles from "./Projects.module.css";
 
-const SPRITES =
-  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white";
-
-function Creature({ id, className }: { id: number; className: string }) {
+function Jumper({ index, wait, className }: { index: number; wait: number; className: string }) {
   return (
-    <Image
-      src={`${SPRITES}/${id}.png`}
-      alt=""
-      width={96}
-      height={96}
-      unoptimized
-      className={`pointer-events-none select-none [image-rendering:pixelated] ${className}`}
-    />
+    <span className={`block ${styles.jump} ${className}`} style={{ "--wait": `${wait}s` } as CSSProperties}>
+      <Critter index={index} className="w-full" />
+    </span>
   );
 }
 
-/** Wide screens: the creatures stand in the bushes beside the shelf, behind the content. */
+/** Wide screens: the creatures stand on the grass beside the shelf, behind the content. */
 export function SkyDecor() {
   return (
     <div aria-hidden="true" className="hidden lg:block">
       <PixelBird className="z-10 lg:w-20" style={{ right: "13%", top: "15%" }} />
-      <div className="absolute bottom-[17%] left-[5%] z-10 w-36 animate-bob">
-        <Creature id={25} className="w-full -scale-x-100" />
-      </div>
-      <Creature id={40} className="absolute bottom-[9%] right-[5%] z-10 w-36" />
+      <Jumper index={0} wait={0} className="absolute bottom-[74px] left-[4%] z-10 w-40" />
+      <Jumper index={1} wait={-3.4} className="absolute bottom-[74px] right-[14%] z-10 hidden w-28 xl:block" />
+      <Jumper index={2} wait={-1.7} className="absolute bottom-[74px] right-[3%] z-10 w-36" />
     </div>
   );
 }
@@ -33,10 +26,10 @@ export function SkyDecor() {
 /** Small screens have no room beside the shelf, so the same creatures close the page instead. */
 export function CreatureRow() {
   return (
-    <div aria-hidden="true" className="mx-auto mt-4 flex max-w-[420px] items-end justify-between lg:hidden">
-      <Creature id={25} className="w-28 -scale-x-100" />
-      <PixelBird className="!relative mb-12 !w-12" />
-      <Creature id={40} className="w-28" />
+    <div aria-hidden="true" className="mx-auto mt-8 flex max-w-[420px] items-end justify-between lg:hidden">
+      <Jumper index={0} wait={0} className="w-[30%]" />
+      <Jumper index={1} wait={-3.4} className="w-[27%]" />
+      <Jumper index={2} wait={-1.7} className="w-[29%]" />
     </div>
   );
 }
