@@ -17,6 +17,7 @@
     "next-sanity": "^13.6.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
+    "rxjs": "^7.8.2",
     "sanity": "^6.28.2",
     "sharp": "^0.35.6",
     "styled-components": "^6.7.0"
