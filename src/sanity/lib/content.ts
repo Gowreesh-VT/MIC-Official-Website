@@ -133,7 +133,7 @@ export async function getPhotos(): Promise<GalleryPhoto[]> {
   });
 }
 
-export type TeamGroup = "board" | "cabinet" | "departments";
+export type TeamGroup = "board" | "departments";
 
 export interface Member {
   _id: string;

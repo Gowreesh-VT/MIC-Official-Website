@@ -7,9 +7,8 @@ import type { Member, TeamGroup } from "@/sanity/lib/content";
 import MemberCard from "./MemberCard";
 
 const TABS: { id: TeamGroup; label: string; width: string }[] = [
-  { id: "board", label: "Board", width: "" },
-  { id: "cabinet", label: "Cabinet", width: "max-w-[1060px]" },
-  { id: "departments", label: "Departments", width: "" },
+  { id: "board", label: "Core Board", width: "max-w-[1060px]" },
+  { id: "departments", label: "Department Leads", width: "" },
 ];
 
 interface TeamTabsProps {
@@ -42,7 +41,7 @@ export default function TeamTabs({ members, emptyTitle, emptyText }: TeamTabsPro
           role="tablist"
           aria-label="Team groups"
           onKeyDown={onKeyDown}
-          className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5"
+          className="grid grid-cols-2 gap-3 sm:gap-5"
         >
           {TABS.map((tab, i) => {
             const active = i === selected;
@@ -59,14 +58,14 @@ export default function TeamTabs({ members, emptyTitle, emptyText }: TeamTabsPro
                 aria-controls={`panel-${tab.id}`}
                 tabIndex={active ? 0 : -1}
                 onClick={() => setSelected(i)}
-                className={`group relative h-[52px] last:col-span-2 sm:w-[190px] sm:last:col-span-1 md:w-[210px] ${
+                className={`group relative h-[52px] sm:w-[250px] md:w-[280px] ${
                   active ? "" : "cursor-pointer"
                 }`}
               >
                 {/* Fixed black base: the face drops onto it when pressed. */}
                 <span aria-hidden="true" className="absolute inset-x-0 bottom-0 top-[6px] rounded-[8px] bg-black" />
                 <span
-                  className={`absolute inset-x-0 bottom-[6px] top-0 flex items-center justify-center rounded-[8px] border-4 border-black font-press-start text-xs uppercase transition-transform duration-100 md:text-sm ${
+                  className={`absolute inset-x-0 bottom-[6px] top-0 flex items-center justify-center rounded-[8px] border-4 border-black px-1 text-center font-press-start text-xs uppercase leading-tight transition-transform duration-100 md:text-sm ${
                     active
                       ? "translate-y-[6px] bg-[#A93710] text-white"
                       : "bg-[#FFB59F] text-black group-hover:translate-y-[2px] group-active:translate-y-[6px]"

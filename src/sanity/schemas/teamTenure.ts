@@ -10,7 +10,7 @@ export const teamTenure = defineType({
     defineField({
       name: "years",
       title: "Years",
-      description: "Like 2026-2027. Press Publish, and this tenure opens with its Board, Cabinet and Departments ready for new people.",
+      description: "Like 2026-2027. Press Publish, and this tenure opens with its Core Board and Department Leads ready for new people.",
       type: "string",
       validation: (r) => [
         r.required(),

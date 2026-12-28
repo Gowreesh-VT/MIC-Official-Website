@@ -1,9 +1,8 @@
 import { defineField, defineType } from "sanity";
 
 export const TEAM_GROUPS = [
-  { title: "Board", value: "board" },
-  { title: "Cabinet", value: "cabinet" },
-  { title: "Departments", value: "departments" },
+  { title: "Core Board", value: "board" },
+  { title: "Department Leads", value: "departments" },
 ];
 
 export const teamMember = defineType({

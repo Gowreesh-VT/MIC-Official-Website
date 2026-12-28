@@ -7,7 +7,7 @@ import { TEAM_GROUPS } from "./schemas/teamMember";
 export const structure: StructureResolver = (S, { documentStore }) => {
   const tenureForm = (id: string) => S.document().schemaType("teamTenure").documentId(id);
 
-  /** Board, Cabinet and Departments of one tenure. */
+  /** Core Board and Department Leads of one tenure. */
   const tenureGroups = (id: string, tenure: string) =>
     S.list()
       .id(id)
