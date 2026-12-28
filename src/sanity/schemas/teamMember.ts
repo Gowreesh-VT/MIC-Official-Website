@@ -1,7 +1,9 @@
 import { defineField, defineType } from "sanity";
 
+/** Titles were renamed later; the stored values stay, so existing members keep their group. */
 export const TEAM_GROUPS = [
-  { title: "Core Board", value: "board" },
+  { title: "Core", value: "board" },
+  { title: "Board", value: "cabinet" },
   { title: "Department Leads", value: "departments" },
 ];
 
