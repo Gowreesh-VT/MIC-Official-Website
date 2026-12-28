@@ -19,8 +19,11 @@ export default defineConfig({
         id: "teamMember-in-group",
         title: "New in this group",
         schemaType: "teamMember",
-        parameters: [{ name: "group", type: "string" }],
-        value: ({ group }: { group: string }) => ({ group }),
+        parameters: [
+          { name: "group", type: "string" },
+          { name: "tenure", type: "string" },
+        ],
+        value: ({ group, tenure }: { group: string; tenure: string }) => ({ group, tenure }),
       },
     ],
   },
