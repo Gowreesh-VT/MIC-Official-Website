@@ -9,17 +9,12 @@ const nextConfig = {
   turbopack: {
     root: __dirname
   },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'h8z6stjynz.ufs.sh',
-      },
-      {
-        protocol: 'https',
-        hostname: 'cdn.phototourl.com',
-      },
-    ],
+  // Home used to live at /main, and /social duplicated /connect-with-us.
+  async redirects() {
+    return [
+      { source: '/main', destination: '/', permanent: false },
+      { source: '/social', destination: '/connect-with-us', permanent: false },
+    ];
   },
 };
 

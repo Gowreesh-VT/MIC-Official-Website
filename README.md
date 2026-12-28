@@ -1,2 +1,30 @@
 # MIC Official Site'25 Repository
 
+
+
+The website of the Microsoft Innovations Club, VIT Chennai. Built with Next.js; all text, photos and links come from [Sanity](https://www.sanity.io/manage/project/v242o7ll).
+
+## Editing the site
+
+Open `/studio` on the website and sign in with your Sanity account. Press **Publish** and the site updates on the next visit. No code or deployment is needed.
+
+- **New tenure:** add the new members with the new tenure, then change **Site settings → Current tenure**. Past members stay stored but are no longer shown.
+- **New editor:** invite them from the Sanity project's Members page.
+
+## Running it locally
+
+Needs Node.js 22.12 or newer.
+
+```bash
+npm ci
+cp .env.example .env.local
+npm run dev
+```
+
+The Studio only accepts sign-ins from addresses listed under **API → CORS origins** in Sanity. `http://localhost:3000` is already there; a new website domain has to be added.
+
+## How updates reach the site
+
+Sanity calls `/api/revalidate` after each publish. The request is signed with `SANITY_REVALIDATE_SECRET`, which must be the same in the hosting settings and in the Sanity webhook "Refresh website". If the webhook fails, pages still refresh within about five minutes.
+
+Content types are defined in `src/sanity/schemas`, and queries in `src/sanity/lib/content.ts`.

@@ -1,0 +1,32 @@
+import { defineField, defineType } from "sanity";
+
+export const TEAM_GROUPS = [
+  { title: "Board", value: "board" },
+  { title: "Cabinet", value: "cabinet" },
+  { title: "Departments", value: "departments" },
+];
+
+export const teamMember = defineType({
+  name: "teamMember",
+  title: "Team member",
+  type: "document",
+  fields: [
+    defineField({ name: "name", title: "Name", type: "string", validation: (r) => r.required() }),
+    defineField({ name: "role", title: "Role or department", type: "string", validation: (r) => r.required().max(30) }),
+    defineField({ name: "group", title: "Group", type: "string", options: { list: TEAM_GROUPS, layout: "radio" }, validation: (r) => r.required() }),
+    defineField({
+      name: "tenure",
+      title: "Tenure",
+      description: "Only members of the current tenure (see Site settings) appear on the site.",
+      type: "string",
+      validation: (r) => r.required().regex(/^\d{4}-\d{4}$/, { name: "tenure like 2026-2027" }),
+    }),
+    defineField({ name: "photo", title: "Photo", description: "Without a photo the card shows the member's initials.", type: "image", options: { hotspot: true } }),
+    defineField({ name: "order", title: "Position", description: "Lower numbers come first within the group.", type: "number", initialValue: 100, validation: (r) => r.required().integer() }),
+  ],
+  orderings: [{ title: "Position", name: "order", by: [{ field: "order", direction: "asc" }] }],
+  preview: {
+    select: { title: "name", role: "role", tenure: "tenure", media: "photo" },
+    prepare: ({ title, role, tenure, media }) => ({ title, subtitle: `${role} · ${tenure}`, media }),
+  },
+});
