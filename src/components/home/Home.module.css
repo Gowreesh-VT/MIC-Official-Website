@@ -1,0 +1,78 @@
+/*
+ * Only transform and opacity move, so the page stays light.
+ * --start: on a first visit the page waits behind the intro; otherwise it starts at once.
+ */
+.sign,
+.rise,
+.post {
+  --start: 2.15s;
+}
+:global(html[data-intro="seen"]) :is(.sign, .rise, .post),
+:global(html[data-intro="skipped"]) :is(.sign, .rise, .post) {
+  --start: 0s;
+}
+
+/* The sign drops in on its ropes, then keeps swaying. */
+.sign {
+  transform-origin: 50% 0;
+  animation:
+    fall 0.9s cubic-bezier(0.3, 1.45, 0.5, 1) var(--start) backwards,
+    sway 7s ease-in-out calc(var(--start) + 0.9s) infinite;
+}
+@keyframes fall {
+  from { transform: translateY(-110%); }
+}
+@keyframes sway {
+  25% { transform: rotate(1.1deg); }
+  75% { transform: rotate(-1.1deg); }
+}
+
+.rise {
+  animation: rise 0.35s ease-out calc(var(--start) + 0.35s + var(--i) * 70ms) backwards;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+.post {
+  transform-origin: 50% 100%;
+  animation: plant 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--start) + 0.9s) backwards;
+}
+@keyframes plant {
+  from { opacity: 0; transform: translateY(60%) scale(0.9, 0.6); }
+}
+
+.cursor {
+  animation: nudge 0.7s steps(2, jump-none) infinite alternate;
+}
+@keyframes nudge {
+  from { transform: translateX(0); }
+  to { transform: translateX(5px); }
+}
+
+.live {
+  animation: live 1s steps(1) infinite;
+}
+@keyframes live {
+  50% { opacity: 0.2; }
+}
+
+/* A full-width strip crosses the screen carrying one thing, so any screen size works. */
+.drift {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sign,
+  .rise,
+  .post {
+    animation: none;
+  }
+}

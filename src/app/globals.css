@@ -112,7 +112,7 @@ body {
 .intro-bird {
   animation: intro-fly 1.35s linear 0.6s both;
 }
-html[data-intro="seen"] .intro {
+html[data-intro] .intro {
   display: none;
 }
 @keyframes intro-out {
@@ -145,11 +145,4 @@ html[data-intro="seen"] .intro {
   .animate-marquee {
     animation: none !important;
   }
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
-.home-cursor {
-  animation: blink 0.8s steps(1) infinite;
 }

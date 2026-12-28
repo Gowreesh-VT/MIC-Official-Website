@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { NAV_ITEMS } from "@/lib/site";
+import styles from "./Home.module.css";
 
 const ITEMS = NAV_ITEMS.filter((item) => item.id !== "home");
 
@@ -32,7 +33,7 @@ export default function HomeMenu() {
         {ITEMS.map((item, i) => {
           const active = i === selected;
           return (
-            <li key={item.id}>
+            <li key={item.id} className={styles.rise} style={{ "--i": i } as CSSProperties}>
               <Link
                 ref={(el) => {
                   links.current[i] = el;
@@ -40,14 +41,14 @@ export default function HomeMenu() {
                 href={item.href}
                 onMouseEnter={() => setSelected(i)}
                 onFocus={() => setSelected(i)}
-                className={`relative block px-8 py-[clamp(5px,0.9svh,9px)] text-[clamp(13px,1.5vw,19px)] leading-tight transition-colors duration-150 !shadow-none !outline-none ${
+                className={`relative block px-8 py-[clamp(5px,0.9svh,9px)] text-[clamp(13px,1.5vw,19px)] leading-tight transition-[color,transform] duration-150 !shadow-none !outline-none ${
                   active
-                    ? "text-white [text-shadow:2px_2px_0_#003399,-1px_-1px_0_#003399,1px_-1px_0_#003399,-1px_1px_0_#003399]"
+                    ? "translate-x-1 text-white [text-shadow:2px_2px_0_#003399,-1px_-1px_0_#003399,1px_-1px_0_#003399,-1px_1px_0_#003399]"
                     : "text-[#0B45BD] [text-shadow:2px_0_0_#fff,-2px_0_0_#fff,0_2px_0_#fff,0_-2px_0_#fff,1px_1px_0_#fff,-1px_-1px_0_#fff]"
                 }`}
               >
                 {active && (
-                  <span aria-hidden="true" className="home-cursor absolute left-1 text-[#0000ff]">
+                  <span aria-hidden="true" className={`absolute left-1 text-[#0000ff] ${styles.cursor}`}>
                     ▶
                   </span>
                 )}

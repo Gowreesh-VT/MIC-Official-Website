@@ -1,20 +1,16 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import RetroModal from "@/components/site/RetroModal";
 import type { ClubEvent } from "@/sanity/lib/content";
-import { formatEventDate, getStatus, todayInIndia, type EventStatus } from "./dates";
+import { formatEventDate, getStatus, type EventStatus } from "@/lib/event-dates";
+import { useToday } from "@/lib/use-today";
 
 const STATUS_COLOR: Record<EventStatus, string> = {
   Upcoming: "bg-[#0B45BD]",
   Live: "bg-[#15803D]",
   Past: "bg-[#4B5563]",
 };
-
-const subscribe = () => () => {};
-
-/** Null in the prerendered HTML: the build day must not decide what is live. */
-const useToday = () => useSyncExternalStore(subscribe, todayInIndia, () => null);
 
 function CalendarIcon() {
   return (

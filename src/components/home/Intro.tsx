@@ -6,8 +6,13 @@ import { useEffect, useRef } from "react";
 import { SKY } from "@/components/site/Scene";
 import type { SiteImage } from "@/sanity/lib/image";
 
-function markSeen() {
-  document.documentElement.dataset.intro = "seen";
+/**
+ * "skipped" starts the home page animations now; "done" leaves the ones already
+ * timed to follow the intro alone; "seen" is for every later visit to the page.
+ */
+function markSeen(how: "skipped" | "done") {
+  if (document.documentElement.dataset.intro) return;
+  document.documentElement.dataset.intro = how;
   try {
     sessionStorage.setItem("mic-intro", "1");
   } catch {
@@ -23,16 +28,23 @@ export default function Intro({ logo, siteName }: { logo: SiteImage; siteName: s
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (document.documentElement.dataset.intro === "seen") return;
+    const root = document.documentElement;
+    const leave = () => {
+      if (root.dataset.intro) root.dataset.intro = "seen";
+    };
+    if (root.dataset.intro) return leave;
     const skip = (e: KeyboardEvent) => {
-      if (document.documentElement.dataset.intro === "seen") return;
+      if (root.dataset.intro) return;
       // Don't let the skip key also activate the menu underneath.
       if (e.key === "Enter" || e.key === " ") e.preventDefault();
       e.stopImmediatePropagation();
-      markSeen();
+      markSeen("skipped");
     };
     window.addEventListener("keydown", skip, { capture: true, once: true });
-    return () => window.removeEventListener("keydown", skip, { capture: true });
+    return () => {
+      window.removeEventListener("keydown", skip, { capture: true });
+      leave();
+    };
   }, []);
 
   return (
@@ -41,9 +53,9 @@ export default function Intro({ logo, siteName }: { logo: SiteImage; siteName: s
       aria-hidden="true"
       className="intro fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center gap-8 px-6"
       style={{ background: SKY }}
-      onClick={markSeen}
+      onClick={() => markSeen("skipped")}
       onAnimationEnd={(e) => {
-        if (e.target === ref.current) markSeen();
+        if (e.target === ref.current) markSeen("done");
       }}
     >
       <SanityImage

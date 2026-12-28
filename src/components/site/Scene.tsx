@@ -46,26 +46,12 @@ const strip = (src: string, bottom: number, height: string, zIndex: number): CSS
   backgroundSize: "auto 100%",
 });
 
-/** Cloud bank, city and bushes. `cityEdges` keeps the middle clear for text. */
-export function Backdrop({ cityEdges = false }: { cityEdges?: boolean }) {
+/** Cloud bank, city and bushes. */
+export function Backdrop() {
   return (
     <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none select-none">
       <div className="absolute inset-x-0" style={strip("/big_cloud.svg", 72, "40vh", 2)} />
-      {cityEdges ? (
-        <>
-          <div className="absolute inset-x-0 lg:hidden" style={strip("/cityscape.svg", 72, "28vh", 3)} />
-          <div
-            className="absolute left-0 hidden w-[36%] lg:block"
-            style={{ ...strip("/cityscape.svg", 72, "28vh", 3), backgroundRepeat: "no-repeat", backgroundPosition: "bottom left" }}
-          />
-          <div
-            className="absolute right-0 hidden w-[36%] lg:block"
-            style={{ ...strip("/cityscape.svg", 72, "28vh", 3), backgroundRepeat: "no-repeat", backgroundPosition: "bottom right" }}
-          />
-        </>
-      ) : (
-        <div className="absolute inset-x-0" style={strip("/cityscape.svg", 72, "28vh", 3)} />
-      )}
+      <div className="absolute inset-x-0" style={strip("/cityscape.svg", 72, "28vh", 3)} />
       <div className="absolute inset-x-0" style={strip("/pixel_bushes.svg", 62, "16vh", 4)} />
     </div>
   );

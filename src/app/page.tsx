@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import HomeMenu from "@/components/home/HomeMenu";
+import HomeScenery from "@/components/home/HomeScenery";
 import Intro from "@/components/home/Intro";
+import styles from "@/components/home/Home.module.css";
 import GroundTicker from "@/components/site/GroundTicker";
 import JoinButton from "@/components/site/JoinButton";
-import { Backdrop, PixelBird, PixelCloud, SKY } from "@/components/site/Scene";
+import { SKY } from "@/components/site/Scene";
 import { getSettings, getSocials } from "@/sanity/lib/content";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -16,13 +18,7 @@ export default async function HomePage() {
     <>
       <Intro logo={settings.logo} siteName={settings.name} />
       <div className="relative isolate flex min-h-dvh flex-col overflow-hidden" style={{ background: SKY }}>
-        <div className="absolute inset-0 -z-10 overflow-hidden">
-          <PixelCloud style={{ left: "0%", top: "14%", width: "clamp(150px, 31vw, 450px)" }} />
-          <PixelCloud style={{ right: "-4%", top: "5%", width: "clamp(150px, 31vw, 450px)" }} delay={1.2} />
-          <PixelCloud style={{ right: "4%", top: "36%", width: "clamp(140px, 29vw, 420px)" }} delay={2.4} />
-          <Backdrop cityEdges />
-          <PixelBird style={{ right: "12%", top: "21%" }} />
-        </div>
+        <HomeScenery />
 
         <ul className="absolute right-4 top-4 z-40 flex items-center gap-3 md:right-6">
           {socials.map(({ id, label, href, icon }) => (
@@ -44,8 +40,8 @@ export default async function HomePage() {
 
         <main className="flex flex-1 flex-col items-center pb-6">
           {/* Sized by width and height so the sign and menu both fit short screens. */}
-          <div className="w-[min(90vw,700px,max(300px,min(54vw,70svh)))]">
-            <div aria-hidden="true" className="flex h-[clamp(72px,11svh,130px)] justify-between px-[8%]">
+          <div className={`w-[min(90vw,700px,max(300px,min(54vw,70svh)))] ${styles.sign}`}>
+            <div aria-hidden="true" className="-mt-10 flex h-[calc(clamp(72px,11svh,130px)+40px)] justify-between px-[8%]">
               {[0, 1].map((i) => (
                 <span
                   key={i}
@@ -68,7 +64,7 @@ export default async function HomePage() {
           <div className="mt-[clamp(8px,2svh,24px)]">
             <HomeMenu />
           </div>
-          <JoinButton join={settings.join} className="mt-[clamp(10px,2.5svh,28px)]" />
+          <JoinButton join={settings.join} className={`mt-[clamp(10px,2.5svh,28px)] ${styles.rise} [--i:6]`} />
         </main>
 
         <GroundTicker className="relative z-10" />
