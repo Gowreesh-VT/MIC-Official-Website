@@ -1,7 +1,6 @@
 import type { StructureResolver } from "sanity/structure";
 import { apiVersion } from "./env";
 import { PAGES } from "./schemas";
-import { LEADERBOARD_GROUPS } from "./schemas/leaderboardEntry";
 import { TEAM_GROUPS } from "./schemas/teamMember";
 
 export const structure: StructureResolver = (S) => {
@@ -38,7 +37,6 @@ export const structure: StructureResolver = (S) => {
       S.documentTypeListItem("galleryPhoto").title("Gallery"),
       grouped("teamMember", "Team", TEAM_GROUPS),
       S.documentTypeListItem("project").title("Projects"),
-      grouped("leaderboardEntry", "Leaderboard", LEADERBOARD_GROUPS),
       S.divider(),
       S.listItem()
         .title("Page text")

@@ -15,13 +15,13 @@ export default defineConfig({
     types: schemaTypes,
     templates: (templates) => [
       ...templates.filter(({ schemaType }) => !FIXED_TYPES.has(schemaType)),
-      ...["teamMember", "leaderboardEntry"].map((schemaType) => ({
-        id: `${schemaType}-in-group`,
+      {
+        id: "teamMember-in-group",
         title: "New in this group",
-        schemaType,
+        schemaType: "teamMember",
         parameters: [{ name: "group", type: "string" }],
         value: ({ group }: { group: string }) => ({ group }),
-      })),
+      },
     ],
   },
   document: {

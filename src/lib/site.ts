@@ -9,5 +9,4 @@ export const NAV_ITEMS = [
   { id: "gallery", label: "Gallery", href: "/gallery" },
   { id: "events", label: "Events", href: "/events" },
   { id: "projects", label: "Projects", href: "/projects" },
-  { id: "leaderboard", label: "Leaderboard", href: "/leaderboard" },
 ] as const;

@@ -57,7 +57,7 @@ export async function getSocials(): Promise<Social[]> {
 
 /* ── Page text ─────────────────────────────────────────────── */
 
-export type PageId = "about" | "team" | "gallery" | "events" | "projects" | "leaderboard" | "connect";
+export type PageId = "about" | "team" | "gallery" | "events" | "projects" | "connect";
 
 export interface PageText {
   title: string;
@@ -178,13 +178,3 @@ export async function getProjects(): Promise<Project[]> {
     ball: toImage(project.ball, 400),
   }));
 }
-
-export interface LeaderboardEntry {
-  _id: string;
-  name: string;
-  points: number;
-  group: "ffcs" | "non-ffcs";
-}
-
-export const getLeaderboard = () =>
-  sanityFetch<LeaderboardEntry[]>(`*[_type == "leaderboardEntry"]{ _id, name, points, group }`);
